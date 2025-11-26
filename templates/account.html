@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}Account{% endblock %}
+{% block main %}
+    <div id="account">
+        <div id="account-box">
+            {% for a in account %}
+            <h4 style="font-size: 40px;">Account Information</h4>
+            <p><span>USERNAME:</span><span>{{ a.username }}</span></p>
+            <p><span>JOINED ON:</span><span>{{ a.date }}</span></p>
+            <a href="{{ url_for('signout') }}" class="btn btn-danger">Sign out</a>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

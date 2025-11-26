@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block title %}Signup{% endblock %}
+{% block main %}
+{% with message = get_flashed_messages() %}
+            {% if message %}
+                {% for i in message %}
+                    <script>alert('{{i}}')</script>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    <div id="signup">
+        <div id="block">
+            <form action="/signup" method="post" id="f">
+                <table id="up">
+                    <tr>
+                        <td><h4>Username:</h4></td>
+                        <td><input required class="form-control" type="text" autofocus name="username" placeholder="Enter username"></td>
+                    </tr>
+                    <tr>
+                        <td><h4>Password:</h4></td>
+                        <td><input required class="form-control" type="password" name="password" placeholder="Enter password"></td>
+                    </tr>
+                    <tr>
+                        <td><h4>Confirm Password:</h4></td>
+                        <td><input required class="form-control" type="password" name="confirmation" placeholder="Confirm password"></td>
+                    </tr>
+                </table>
+                <button type="submit" class="btn btn-primary">Sign up</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

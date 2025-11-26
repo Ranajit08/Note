@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block title %}Signin{% endblock %}
+{% block main %}
+{% with message = get_flashed_messages() %}
+            {% if message %}
+                {% for i in message %}
+                    <script>alert('{{i}}')</script>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    <div id="signin">
+        <div id="block">
+            <form action="/signin" method="post" id="f">
+                <table id="up">
+                    <tr>
+                        <td><h4>Username:</h4></td>
+                        <td><input required class="form-control" type="text" autofocus name="username" placeholder="Enter username"></td>
+                    </tr>
+                    <tr>
+                        <td><h4>Password:</h4></td>
+                        <td><input required class="form-control" type="password" name="password" placeholder="Enter password"></td>
+                    </tr>
+                </table>
+                <button type="submit" class="btn btn-primary">Sign in</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block title %}View{% endblock %}
+{% block main %}
+    <div id="view-note">
+        <h2>{{ note.head }}</h2>
+        <div id="note-content">
+            <p>{{ note.note }}</p>
+        </div>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+{% endblock %}

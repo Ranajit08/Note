@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block title %}Editor{% endblock %}
+{% block main %}
+    <div id="editor">
+        <form action="/editor" method="post">
+            <div>
+                {% if note %}
+                    <input type="text" id="head" name="head" value="{{ note.head }}" required>
+                {% else %}
+                    <input type="text" id="head" name="head" placeholder="Note Title" required>
+                {% endif %}
+            </div>
+            <div>
+                {% if note %}
+                <input type="hidden" name="id" value="{{ note.id }}">
+                <textarea id="note-content" name="content" rows="10" cols="50" required>{{ note.note }}</textarea>
+                {% else %}
+                <textarea id="note-content" name="content" rows="10" cols="50" placeholder="Note Content" required></textarea>
+                {% endif %} 
+            </div>
+            <div>
+                <button type="submit" name="action" value="save" class="btn btn-primary">Save</button>
+                <button type="button" name="action" onclick="window.location.href='/'" value="cancel" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

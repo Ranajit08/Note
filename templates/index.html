@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+{% block main %}
+    <div id="index">
+        <div id="create-box">
+            <label>Create New Note</label>
+            <a id="create" href="/editor">+</a>
+        </div>
+        {% if notes %}
+        <div id="scroll">
+            {% for note in notes %}
+                <div class="note-preview">
+                    <div style="width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; ">
+                        <p>{{ note.head }}</p>
+                    </div>
+                    <form action="/" method="post">
+                        <input type="hidden" name="note_id" value="{{ note.id }}">
+                        <button name="action" class="btn btn-primary" value="view">View</button>
+                        <button name="action" class="btn btn-primary" value="edit">Edit</button>
+                        <button name="action" class="btn btn-danger" value="delete">Delete</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}
